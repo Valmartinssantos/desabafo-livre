@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Perfil</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg, #fff8dc, #ffffff);
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .username {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .post {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <div class="username">👤 {{ user_profile.username }}</div>
+        <p>💬 Perfil do usuário</p>
+        <a href="/">⬅ voltar para feed</a>
+    </div>
+
+    {% for post in posts %}
+        <div class="post">
+            <p>{{ post.conteudo }}</p>
+            <small>{{ post.data_criacao }}</small>
+        </div>
+    {% empty %}
+        <p>Esse usuário ainda não postou nada 😢</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

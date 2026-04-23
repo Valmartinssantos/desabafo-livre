@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Desabafo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffdf5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 2px solid #ffe08a;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #f4b400;
+        }
+
+        textarea {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+
+            height: 150px;
+            padding: 15px;
+
+            border-radius: 12px;
+            border: 2px solid #ffe08a;
+
+            outline: none;
+            resize: none;
+
+            font-size: 15px;
+
+            background: #fffef7;
+            color: #333;
+
+            display: block;
+        }
+
+        textarea:focus {
+            border-color: #f4b400;
+            box-shadow: 0 0 8px rgba(244, 180, 0, 0.3);
+        }
+
+        textarea::placeholder {
+            color: #b0a36b;
+        }
+
+        input[type="file"] {
+            margin-top: 15px;
+            color: #a88b2a;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #f4b400;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e6a800;
+            transform: scale(1.02);
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            color: #c99a00;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+
+        .emoji {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .container {
+    margin-top: 80px; /* ajuste conforme a altura da navbar */
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="emoji">💛✨</div>
+
+    <h1>Novo Desabafo</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <textarea name="conteudo" placeholder="Escreva o que você está sentindo..."></textarea>
+
+        <input type="file" name="imagem">
+
+        <button type="submit">Publicar desabafo</button>
+    </form>
+
+    <div class="back">
+        <a href="{% url 'feed' %}">← Voltar para o feed</a>
+    </div>
+
+</div>
+
+</body>
+</html>

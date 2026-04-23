@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Novo Desabafo</title>
+</head>
+<body>
+
+<h1>➕ Novo Desabafo</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <textarea name="conteudo" required placeholder="Digite seu desabafo..."></textarea>
+    <br><br>
+    <button type="submit">Postar</button>
+</form>
+
+<br>
+<a href="/">⬅ Voltar</a>
+
+</body>
+</html>

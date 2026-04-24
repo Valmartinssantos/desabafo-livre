@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Desabafo - DesabafoLivre</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffdf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 2px solid #ffcccc;
+            text-align: center;
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        .conteudo {
+            background: #fff5f5;
+            border: 1px solid #ffcccc;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 15px 0;
+            color: #333;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .btn-excluir {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 10px;
+            background: #e74c3c;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-excluir:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+
+        .btn-cancelar {
+            display: block;
+            margin-top: 12px;
+            color: #f4b400;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-cancelar:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Excluir Desabafo 🗑️</h1>
+
+    <p>Tem certeza que deseja excluir este desabafo?</p>
+
+    <div class="conteudo">
+        {{ post.conteudo }}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn-excluir">Sim, excluir</button>
+    </form>
+
+    <a href="{% url 'feed' %}" class="btn-cancelar">← Cancelar</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - DesabafoLivre</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #fffdf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 2px solid #ffe08a;
+        }
+
+        h2 {
+            text-align: center;
+            color: #f4b400;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #f4b400;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button[type="submit"]:hover { background: #e6a800; }
+
+        .link {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #f4b400;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .erro {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .sucesso {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Barra de força da senha */
+        .forca-wrap {
+            margin-top: 8px;
+        }
+
+        .forca-barra {
+            height: 6px;
+            border-radius: 4px;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .forca-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .forca-texto {
+            font-size: 12px;
+            margin-top: 4px;
+            color: #888;
+        }
+
+        /* Checklist de requisitos */
+        .requisitos {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #888;
+            list-style: none;
+            padding: 0;
+        }
+
+        .requisitos li::before { content: "✗ "; color: red; }
+        .requisitos li.ok::before { content: "✓ "; color: green; }
+        .requisitos li.ok { color: green; }
+    </style>
+</head>
+
+<body>
+<div class="card">
+
+    <h2>✨ Criar conta</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="{% if message.tags == 'error' %}erro{% else %}sucesso{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username" placeholder="Usuário" required>
+
+        <input type="password" name="password" id="password" placeholder="Senha" required>
+
+        <!-- Barra de força -->
+        <div class="forca-wrap">
+            <div class="forca-barra">
+                <div class="forca-fill" id="forca-fill"></div>
+            </div>
+            <div class="forca-texto" id="forca-texto"></div>
+        </div>
+
+        <!-- Checklist -->
+        <ul class="requisitos">
+            <li id="req-tamanho">Mínimo 8 caracteres</li>
+            <li id="req-maiuscula">Uma letra maiúscula</li>
+            <li id="req-numero">Um número</li>
+        </ul>
+
+        <input type="password" name="password2" id="password2" placeholder="Confirmar senha" required>
+        <div class="forca-texto" id="senha-match"></div>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <div class="link">
+        Já tem conta? <a href="/login/">Entrar</a>
+    </div>
+
+</div>
+
+<script>
+    const input = document.getElementById('password');
+    const input2 = document.getElementById('password2');
+    const fill = document.getElementById('forca-fill');
+    const texto = document.getElementById('forca-texto');
+    const matchMsg = document.getElementById('senha-match');
+
+    const reqTamanho = document.getElementById('req-tamanho');
+    const reqMaiuscula = document.getElementById('req-maiuscula');
+    const reqNumero = document.getElementById('req-numero');
+
+    input.addEventListener('input', () => {
+        const val = input.value;
+        let score = 0;
+
+        const temTamanho = val.length >= 8;
+        const temMaiuscula = /[A-Z]/.test(val);
+        const temNumero = /[0-9]/.test(val);
+        const temEspecial = /[^A-Za-z0-9]/.test(val);
+
+        // Atualiza checklist
+        temTamanho ? reqTamanho.classList.add('ok') : reqTamanho.classList.remove('ok');
+        temMaiuscula ? reqMaiuscula.classList.add('ok') : reqMaiuscula.classList.remove('ok');
+        temNumero ? reqNumero.classList.add('ok') : reqNumero.classList.remove('ok');
+
+        if (temTamanho) score++;
+        if (temMaiuscula) score++;
+        if (temNumero) score++;
+        if (temEspecial) score++;
+
+        const niveis = [
+            { pct: '25%', cor: '#e74c3c', label: 'Fraca' },
+            { pct: '50%', cor: '#e67e22', label: 'Média' },
+            { pct: '75%', cor: '#f4b400', label: 'Boa' },
+            { pct: '100%', cor: '#2ecc71', label: 'Forte' },
+        ];
+
+        if (val.length === 0) {
+            fill.style.width = '0%';
+            texto.textContent = '';
+        } else {
+            const nivel = niveis[score - 1] || niveis[0];
+            fill.style.width = nivel.pct;
+            fill.style.background = nivel.cor;
+            texto.textContent = `Força: ${nivel.label}`;
+            texto.style.color = nivel.cor;
+        }
+    });
+
+    // Confirmar senha
+    input2.addEventListener('input', () => {
+        if (input2.value === '') {
+            matchMsg.textContent = '';
+        } else if (input2.value === input.value) {
+            matchMsg.textContent = '✓ Senhas coincidem';
+            matchMsg.style.color = 'green';
+        } else {
+            matchMsg.textContent = '✗ Senhas não coincidem';
+            matchMsg.style.color = 'red';
+        }
+    });
+</script>
+
+</body>
+</html>

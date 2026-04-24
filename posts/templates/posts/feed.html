@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
     <title>DesabafoLivre</title>
 
     <style>
@@ -10,7 +11,7 @@
             background: linear-gradient(135deg, #fff8dc, #ffffff, #ffeaa7);
             background-size: 400% 400%;
             animation: fundoAnimado 10s ease infinite;
-            padding-top: 70px; /* evita conteúdo ficar atrás da navbar */
+            padding-top: 70px;
         }
 
         @keyframes fundoAnimado {
@@ -95,6 +96,12 @@
             align-items: center;
             font-weight: bold;
             margin-bottom: 8px;
+            justify-content: space-between;
+        }
+
+        .left-user {
+            display: flex;
+            align-items: center;
         }
 
         .avatar {
@@ -103,6 +110,17 @@
             border-radius: 50%;
             background: linear-gradient(45deg, #ffcc00, #ff6b6b);
             margin-right: 10px;
+        }
+
+        .actions a {
+            margin-left: 10px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #555;
+        }
+
+        .actions a:hover {
+            color: #000;
         }
 
         .data {
@@ -146,10 +164,6 @@
             font-size: 13px;
         }
 
-        .comentario b {
-            color: #333;
-        }
-
         .form-comentario {
             display: flex;
             gap: 8px;
@@ -171,6 +185,40 @@
             background: #ffcc00;
             cursor: pointer;
         }
+
+        .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 204, 0, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;  /* empurra o botão para a direita */
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.btn-sair {
+    font-size: 14px;
+    font-weight: normal;
+    background: rgba(0,0,0,0.12);
+    color: #333;
+    border: none;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+.btn-sair:hover {
+    background: rgba(0,0,0,0.22);
+}
     </style>
 </head>
 
@@ -178,6 +226,10 @@
 
 <div class="topbar">
     💬 DesabafoLivre
+    <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+    {% csrf_token %}
+    <button type="submit" class="btn-sair">Sair</button>
+</form>
 </div>
 
 <div class="container">
@@ -186,14 +238,26 @@
         um espaço seguro para desabafar sem julgamento 💛
     </div>
 
-    <a href="/novo/" class="botao">➕ Criar novo desabafo</a>
+    <!-- 🔥 corrigido: usa url do django -->
+    <a href="{% url 'criar_post' %}" class="botao">➕ Criar novo desabafo</a>
 
     {% for post in posts %}
         <div class="post">
 
             <div class="user">
-                <div class="avatar"></div>
-                {{ post.usuario.username }}
+
+                <div class="left-user">
+                    <div class="avatar"></div>
+                    {{ post.usuario.username }}
+                </div>
+
+                {% if post.usuario == user %}
+                <div class="actions">
+                    <a href="{% url 'editar_post' post.id %}">✏️</a>
+                    <a href="{% url 'deletar_post' post.id %}">🗑️</a>
+                </div>
+                {% endif %}
+
             </div>
 
             <div>{{ post.conteudo }}</div>
@@ -239,9 +303,9 @@
         const currentScroll = window.scrollY;
 
         if (currentScroll > lastScroll && currentScroll > 50) {
-            topbar.classList.add('hidden');    // descendo → some
+            topbar.classList.add('hidden');
         } else {
-            topbar.classList.remove('hidden'); // subindo → aparece
+            topbar.classList.remove('hidden');
         }
 
         lastScroll = currentScroll;

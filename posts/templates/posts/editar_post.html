@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Desabafo - DesabafoLivre</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffdf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            width: 450px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 2px solid #ffe08a;
+        }
+
+        h1 {
+            color: #f4b400;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #ffe08a;
+            outline: none;
+            resize: none;
+            font-size: 15px;
+            background: #fffef7;
+            color: #333;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea:focus {
+            border-color: #f4b400;
+            box-shadow: 0 0 8px rgba(244, 180, 0, 0.3);
+        }
+
+        .btn-salvar {
+            width: 100%;
+            margin-top: 15px;
+            padding: 11px;
+            border: none;
+            border-radius: 10px;
+            background: #f4b400;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-salvar:hover {
+            background: #e6a800;
+            transform: scale(1.02);
+        }
+
+        .btn-voltar {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            color: #f4b400;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-voltar:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Editar Desabafo ✏️</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea name="conteudo">{{ post.conteudo }}</textarea>
+
+        <button type="submit" class="btn-salvar">Salvar alterações</button>
+    </form>
+
+    <a href="{% url 'feed' %}" class="btn-voltar">← Voltar para o feed</a>
+</div>
+
+</body>
+</html>
